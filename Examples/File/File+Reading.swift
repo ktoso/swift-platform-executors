@@ -15,7 +15,7 @@
 import BasicContainers
 
 // TODO: Replace with AsyncStreaming interfaces
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 extension File {
   /// Reads at most `length` bytes from the given offset.
   borrowing func read(length: Int, at offset: Int64) async throws(IOError) -> [UInt8] {
@@ -42,7 +42,7 @@ extension File {
   }
 }
 
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 extension File.Readable {
   /// Reads at most `length` bytes from the given offset.
   borrowing func read(length: Int, at offset: Int64) async throws(IOError) -> [UInt8] {

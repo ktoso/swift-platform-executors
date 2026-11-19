@@ -17,7 +17,7 @@ internal import BasicContainers
 internal import Synchronization
 
 /// A pool of threads that run blocking syscalls for tasks that wait for them.
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 @safe
 final class BlockingWorkQueue: @unchecked Sendable {
   /// An operation that waits to be run.

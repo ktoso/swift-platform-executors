@@ -21,7 +21,7 @@ import Testing
 @Suite
 struct LeasedBufferTests {
   @Test
-  @available(anyAppleOS 27.0, *)
+  @available(SwiftPlatformExecutors 0.1.0, *)
   func aLeaseThatIsNotReturnedTraps() async {
     await #expect(processExitsWith: .failure) {
       _ = unsafe LeasedBuffer(
@@ -33,7 +33,7 @@ struct LeasedBufferTests {
   }
 
   @Test
-  @available(anyAppleOS 27.0, *)
+  @available(SwiftPlatformExecutors 0.1.0, *)
   func returningALeaseCallsTheReleaseClosureWithTheMemoryOnce() async {
     let released = Mutex<[Int]>([])
     let memory = UnsafeMutableRawBufferPointer.allocate(byteCount: 16, alignment: 16)
@@ -52,7 +52,7 @@ struct LeasedBufferTests {
   }
 
   @Test
-  @available(anyAppleOS 27.0, *)
+  @available(SwiftPlatformExecutors 0.1.0, *)
   func editingThatReplacesTheSpanTraps() async {
     await #expect(processExitsWith: .failure) {
       let other = UnsafeMutableRawBufferPointer.allocate(byteCount: 64, alignment: 16)

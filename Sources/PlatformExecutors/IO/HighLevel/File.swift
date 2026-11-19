@@ -26,7 +26,7 @@
 /// let count = try await file.read(into: &contents, at: 0)
 /// try await file.close()
 /// ```
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 public struct File: ~Copyable, Sendable {
   private var core: FileCore
 
@@ -117,7 +117,7 @@ public struct File: ~Copyable, Sendable {
 
 // MARK: - Options
 
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 extension File {
   /// The options to open a file for reading and writing with, which are the options of a ``Writable``.
   public typealias OpenOptions = Writable.OpenOptions
@@ -125,7 +125,7 @@ extension File {
 
 // MARK: - Readable
 
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 extension File {
   /// An open file that can only be read from.
   ///
@@ -218,7 +218,7 @@ extension File {
 
 // MARK: - Writable
 
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 extension File {
   /// An open file that can only be written to.
   ///
@@ -393,7 +393,7 @@ extension File {
 // MARK: - Shared implementation
 
 /// What the file types have in common: the scheduler that services the file and the scheduler's handle of it.
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 struct FileCore: ~Copyable, Sendable {
   /// The scheduler that services the file.
   private let scheduler: any FileOperationScheduler

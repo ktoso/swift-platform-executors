@@ -18,7 +18,7 @@
 
 /// A pool performs every operation on the executor that the calling thread runs, or on the next one if it does not
 /// run one.
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 extension PThreadTaskExecutor: UDPSocketOperationScheduler {
   public typealias UDPSocket = PThreadUDPSocket
 

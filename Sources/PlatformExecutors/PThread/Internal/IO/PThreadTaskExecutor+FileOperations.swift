@@ -26,7 +26,7 @@ import Darwin
 // MARK: - File operations
 
 /// Depending on the backend either the backend performs the file operations or we fallback to a pool of threads.
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 extension PThreadTaskExecutor: FileOperationScheduler {
   public typealias FileHandle = PThreadFile
 

@@ -13,7 +13,7 @@
 #if ExperimentalIO
 #if os(Linux) || os(Android) || os(FreeBSD) || canImport(Darwin)
 /// A UDP socket of a ``PThreadExecutor`` or a ``PThreadTaskExecutor``.
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 public struct PThreadUDPSocket: Sendable {
   /// The file descriptor of the socket.
   package var fileDescriptor: CInt

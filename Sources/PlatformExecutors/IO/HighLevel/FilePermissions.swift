@@ -14,7 +14,7 @@
 /// The permissions of a file.
 ///
 /// These are the bits of the `mode` of `open(2)`.
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 public struct FilePermissions: OptionSet, Hashable, Sendable {
   public var rawValue: UInt16
 

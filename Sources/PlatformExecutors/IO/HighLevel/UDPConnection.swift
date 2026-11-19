@@ -27,7 +27,7 @@
 /// let count = try await connection.read(into: &response)
 /// try await connection.close()
 /// ```
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 public struct UDPConnection: ~Copyable, Sendable {
   private var core: UDPCore
 
@@ -119,7 +119,7 @@ public struct UDPConnection: ~Copyable, Sendable {
 
 // MARK: - Reading and writing concurrently
 
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 extension UDPConnection {
   /// The read direction of a connection, lent out by ``UDPConnection/withSplit(_:)``.
   public struct ReadHalf: ~Copyable, ~Escapable, Sendable {

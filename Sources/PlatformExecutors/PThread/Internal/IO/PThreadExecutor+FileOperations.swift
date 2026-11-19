@@ -25,7 +25,7 @@ import Darwin
 // MARK: - File operations
 
 /// The file operations that the executor's mechanism performs.
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 extension PThreadExecutor {
   package func openFile(
     path: String,

@@ -20,7 +20,7 @@ import Musl
 import Darwin
 #endif
 
-@available(anyAppleOS 26.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 extension SocketAddress {
   /// The address family of this address.
   var family: CInt {

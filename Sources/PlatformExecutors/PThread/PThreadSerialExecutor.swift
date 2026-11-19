@@ -27,7 +27,7 @@
 /// mainExecutor.stop()
 /// ```
 #if ExperimentalIO
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 #else
 @available(macOS 15.0, iOS 18.0, watchOS 11.0, tvOS 18.0, visionOS 2.0, *)
 #endif
@@ -142,7 +142,7 @@ public final class PThreadSerialExecutor: SerialExecutor, @unchecked Sendable {
 #endif
 
 #if ExperimentalIO
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 #else
 @available(macOS 15.0, iOS 18.0, watchOS 11.0, tvOS 18.0, visionOS 2.0, *)
 #endif

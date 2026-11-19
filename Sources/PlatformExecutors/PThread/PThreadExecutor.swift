@@ -64,7 +64,7 @@ import Darwin
 /// ```
 #if ExperimentalIO
 // The I/O layer keeps continuations in the executor, which need a newer OS.
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 #else
 @available(macOS 15.0, iOS 18.0, watchOS 11.0, tvOS 18.0, visionOS 2.0, *)
 #endif
@@ -96,14 +96,14 @@ package final class PThreadExecutor: TaskExecutor, @unchecked Sendable {
     #endif
     /// This is the queue of enqueued jobs for the continuous clock.
     var continuousClockJobs: NonCopyablePriorityQueue<(ContinuousClock.Instant, UnownedJob)> = {
-      guard #available(macOS 9999, iOS 9999, watchOS 9999, tvOS 9999, visionOS 9999, *) else {
+      guard #available(SwiftPlatformExecutors 0.2.0, *) else {
         return .init(compare: compareJobsByContinuousClockInstantAndPriorityAndID(lhs:rhs:))
       }
       return .init(compare: compareJobsByContinuousClockInstantAndPriorityAndSequenceNumber(lhs:rhs:))
     }()
     /// This is the queue of enqueued jobs for the suspending clock.
     var suspendingClockJobs: NonCopyablePriorityQueue<(SuspendingClock.Instant, UnownedJob)> = {
-      guard #available(macOS 9999, iOS 9999, watchOS 9999, tvOS 9999, visionOS 9999, *) else {
+      guard #available(SwiftPlatformExecutors 0.2.0, *) else {
         return .init(compare: compareJobsBySuspendingClockInstantAndPriorityAndID(lhs:rhs:))
       }
       return .init(compare: compareJobsBySuspendingClockInstantAndPriorityAndSequenceNumber(lhs:rhs:))
@@ -844,7 +844,7 @@ package final class PThreadExecutor: TaskExecutor, @unchecked Sendable {
 }
 
 #if !canImport(Darwin)
-@available(macOS 9999, iOS 9999, watchOS 9999, tvOS 9999, visionOS 9999, *)
+@available(SwiftPlatformExecutors 0.2.0, *)
 extension PThreadExecutor: SchedulingExecutor {
   package var asSchedulingExecutor: (any SchedulingExecutor)? {
     return self
@@ -886,7 +886,7 @@ extension PThreadExecutor: SchedulingExecutor {
 #endif
 
 #if ExperimentalIO
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 #else
 @available(macOS 15.0, iOS 18.0, watchOS 11.0, tvOS 18.0, visionOS 2.0, *)
 #endif
@@ -899,7 +899,7 @@ extension PThreadExecutor: CustomStringConvertible {
 #if ExperimentalIO && !os(WASI)
 
 /// I/O work that another thread submitted to the executor's thread.
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 @unsafe internal enum SubmittedIOCommand: ~Copyable, Sendable {
   /// Submit the operation to the backend, resuming the given resumption once it completes.
   case submit(IOOperation, IOOperationID, PThreadExecutor.Resumption)
@@ -908,7 +908,7 @@ extension PThreadExecutor: CustomStringConvertible {
   case cancel(IOOperationID)
 }
 
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 extension PThreadExecutor {
   /// What an in-flight operation resumes when its result arrives.
   internal enum Resumption: ~Copyable {
@@ -1005,7 +1005,7 @@ extension PThreadExecutor {
   }
 }
 
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 extension PThreadExecutor {
   /// Resumes continuations, offering the current thread to the resumed tasks.
   internal struct ContinuationResumer {
@@ -1060,7 +1060,7 @@ extension PThreadExecutor {
 
 // MARK: - Submitting
 
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 extension PThreadExecutor {
   /// Performs the operation and awaits its result.
   ///
@@ -1165,7 +1165,7 @@ extension PThreadExecutor {
 
 // MARK: - Running on the executor's thread
 
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 extension PThreadExecutor {
   /// Submits the I/O commands that other threads enqueued over to this thread.
   private func submitIOCommands() {
@@ -1173,7 +1173,7 @@ extension PThreadExecutor {
   }
 }
 
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 extension PThreadExecutor.ThreadBoundState {
   /// Submits the operation to the backend and holds on to what to resume once it completes.
   ///

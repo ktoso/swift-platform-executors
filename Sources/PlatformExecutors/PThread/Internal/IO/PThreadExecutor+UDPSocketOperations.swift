@@ -56,7 +56,7 @@ private nonisolated(nonsending) func withDatagramMessage<R, E: Error>(
 
 // MARK: - UDP socket handles
 
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 extension PThreadExecutor {
   /// A UDP socket of a ``PThreadExecutor``.
   package typealias UDPSocket = PThreadUDPSocket
@@ -64,7 +64,7 @@ extension PThreadExecutor {
 
 // MARK: - UDP socket operations
 
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 extension PThreadExecutor: UDPSocketOperationScheduler {
   package func bind(to address: SocketAddress) async throws(IOError) -> UDPSocket {
     let socket = try SocketSyscall.makeSocket(family: address.family, kind: .udp)

@@ -39,7 +39,7 @@
 ///   - operation: The operation to run with the preference.
 /// - Returns: The value that the operation returned.
 // TODO: Fall back to a default operation scheduler once we have one.
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 public nonisolated(nonsending) func withOperationScheduler<Return, Failure: Error>(
   _ scheduler: some OperationScheduler,
   operation: nonisolated(nonsending) () async throws(Failure) -> Return
@@ -63,7 +63,7 @@ public nonisolated(nonsending) func withOperationScheduler<Return, Failure: Erro
 
 /// An operation scheduler pushed with ``withOperationScheduler(_:operation:)``.
 // TODO: We should find a better way than a class for this.
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 final class OperationSchedulerPreference: Sendable {
   /// The innermost preference of the current task.
   @TaskLocal

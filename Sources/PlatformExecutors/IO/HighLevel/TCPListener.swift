@@ -26,7 +26,7 @@
 /// }
 /// try await listener.close()
 /// ```
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 public struct TCPListener: ~Copyable, Sendable {
   /// The scheduler that services the listener and the sockets it accepts.
   private let scheduler: any TCPSocketOperationScheduler

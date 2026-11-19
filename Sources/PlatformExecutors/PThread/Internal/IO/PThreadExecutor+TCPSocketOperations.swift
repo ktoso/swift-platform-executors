@@ -24,7 +24,7 @@ import Darwin
 
 // MARK: - TCP socket handles
 
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 extension PThreadExecutor {
   /// A connected TCP socket of a ``PThreadExecutor``.
   package typealias TCPConnection = PThreadTCPConnection
@@ -35,7 +35,7 @@ extension PThreadExecutor {
 
 // MARK: - TCP socket operations
 
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 extension PThreadExecutor: TCPSocketOperationScheduler {
   package func connect(to address: SocketAddress) async throws(IOError) -> TCPConnection {
     let socket = try SocketSyscall.makeSocket(family: address.family)

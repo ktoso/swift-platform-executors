@@ -17,11 +17,11 @@
 import Dispatch
 #endif
 
-@available(macOS 9999, iOS 9999, watchOS 9999, tvOS 9999, visionOS 9999, *)
+@available(SwiftPlatformExecutors 0.2.0, *)
 typealias DefaultExecutorFactory = PlatformExecutorFactory
 
 @main
-@available(macOS 9999, iOS 9999, watchOS 9999, tvOS 9999, visionOS 9999, *)
+@available(SwiftPlatformExecutors 0.2.0, *)
 struct Example {
   static func main() async throws {
     print("Starting executor example")
@@ -136,7 +136,7 @@ struct Example {
   }
 }
 
-@available(macOS 9999, iOS 9999, watchOS 9999, tvOS 9999, visionOS 9999, *)
+@available(SwiftPlatformExecutors 0.2.0, *)
 actor Run {
   nonisolated var unownedExecutor: UnownedSerialExecutor {
     unsafe self.executor.asUnownedSerialExecutor()

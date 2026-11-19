@@ -26,7 +26,7 @@
 /// try await socket.send(from: reply, to: sender)
 /// try await socket.close()
 /// ```
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 public struct UDPSocket: ~Copyable, Sendable {
   private var core: UDPCore
 
@@ -133,7 +133,7 @@ public struct UDPSocket: ~Copyable, Sendable {
 
 // MARK: - Receiving and sending concurrently
 
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 extension UDPSocket {
   /// The receiving direction of a socket, lent out by ``UDPSocket/withSplit(_:)``.
   public struct ReceiveHalf: ~Copyable, ~Escapable, Sendable {

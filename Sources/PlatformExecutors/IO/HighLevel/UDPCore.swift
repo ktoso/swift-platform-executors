@@ -12,7 +12,7 @@
 
 #if ExperimentalIO
 /// What ``UDPSocket`` and ``UDPConnection`` share.
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 struct UDPCore: ~Copyable, Sendable {
   /// The scheduler that services the socket.
   let scheduler: any UDPSocketOperationScheduler

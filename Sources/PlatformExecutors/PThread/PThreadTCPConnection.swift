@@ -14,7 +14,7 @@
 #if os(Linux) || os(Android) || os(FreeBSD) || canImport(Darwin)
 /// A connected TCP socket of the PThread based executors.
 // TODO: Make this `~Copyable` again once we have ~Copyable existentials
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 public struct PThreadTCPConnection: Sendable {
   /// The file descriptor of the socket.
   package var fileDescriptor: CInt

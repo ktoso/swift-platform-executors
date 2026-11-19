@@ -14,7 +14,7 @@
 #if os(Linux) || os(Android) || os(FreeBSD) || canImport(Darwin)
 /// An open file of the PThread based executors.
 // TODO: Make this `~Copyable` again once we have ~Copyable existentials
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 public struct PThreadFile: Sendable {
   /// The file descriptor of the file.
   package var fileDescriptor: CInt

@@ -122,7 +122,7 @@ enum SocketSyscall {
   /// - Parameters:
   ///   - fileDescriptor: The file descriptor of the socket.
   ///   - address: The address to bind to.
-  @available(anyAppleOS 26.0, *)
+  @available(SwiftPlatformExecutors 0.1.0, *)
   static func bind(_ fileDescriptor: CInt, to address: SocketAddress) throws(IOError) {
     try unsafe address.withUnsafeSockAddress { (sockAddr, length) throws(IOError) -> Void in
       try retryingIOSyscall(blocking: false) {
@@ -323,7 +323,7 @@ enum SocketSyscall {
   ///
   /// - Parameter fileDescriptor: The file descriptor of the socket.
   /// - Returns: The address that the socket is bound to.
-  @available(anyAppleOS 26.0, *)
+  @available(SwiftPlatformExecutors 0.1.0, *)
   static func localAddress(_ fileDescriptor: CInt) throws(IOError) -> SocketAddress {
     try unsafe Self.address(of: fileDescriptor) { unsafe getsockname($0, $1, $2) }
   }
@@ -332,7 +332,7 @@ enum SocketSyscall {
   ///
   /// - Parameter fileDescriptor: The file descriptor of the socket.
   /// - Returns: The address of the peer.
-  @available(anyAppleOS 26.0, *)
+  @available(SwiftPlatformExecutors 0.1.0, *)
   static func peerAddress(_ fileDescriptor: CInt) throws(IOError) -> SocketAddress {
     try unsafe Self.address(of: fileDescriptor) { unsafe getpeername($0, $1, $2) }
   }

@@ -22,7 +22,7 @@ import Builtin
 ///   - body: A closure to invoke and to which the pointer should be passed.
 /// - Returns: Whatever is returned by `body`.
 /// - Throws: Whatever is thrown by `body`.
-@available(anyAppleOS 27.0, *)
+@available(SwiftPlatformExecutors 0.1.0, *)
 nonisolated(nonsending) func withUnsafeMutablePointer<T: ~Copyable, R: ~Copyable, E: Error>(
   to value: inout T,
   _ body: nonisolated(nonsending) (UnsafeMutablePointer<T>) async throws(E) -> R

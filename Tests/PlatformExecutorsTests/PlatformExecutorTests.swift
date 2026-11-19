@@ -19,7 +19,7 @@ import Testing
 @Suite
 struct PlatformExecutorTests {
   @Test()
-  @available(macOS 9999, iOS 9999, watchOS 9999, tvOS 9999, visionOS 9999, *)
+  @available(SwiftPlatformExecutors 0.2.0, *)
   func test() async throws {
     await PlatformExecutorFactory.withTaskExecutor(name: "Test") { executor in
       #expect(await ExecutorFixture.test(executor: executor))
