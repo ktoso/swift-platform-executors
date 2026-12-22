@@ -13,6 +13,20 @@
 #ifndef C_PLATFORM_EXECUTORS_H
 #define C_PLATFORM_EXECUTORS_H
 
+// When built as part of the Swift toolchain, `CPLATFORM_EXECUTORS_SYMBOL_PREFIX`
+// (for example `_swift_`) renames the emitted C linker symbols so they cannot
+// collide with the SwiftPM package's copy in static or dynamic links.
+#ifdef CPLATFORM_EXECUTORS_SYMBOL_PREFIX
+#define _CPE_STR_IMPL(x) #x
+#define _CPE_STR(x) _CPE_STR_IMPL(x)
+#define _CPE_CONCAT_IMPL(a, b) a##b
+#define _CPE_CONCAT(a, b) _CPE_CONCAT_IMPL(a, b)
+#define _CPE_ASM_LABEL(name) \
+  __asm__(_CPE_STR(_CPE_CONCAT(__USER_LABEL_PREFIX__, _CPE_CONCAT(CPLATFORM_EXECUTORS_SYMBOL_PREFIX, name))))
+#else
+#define _CPE_ASM_LABEL(name)
+#endif
+
 #ifdef __linux__
 #include <sys/epoll.h>
 #include <sys/eventfd.h>
@@ -21,11 +35,14 @@
 #include <pthread.h>
 #include <errno.h>
 
-int CPlatformExecutors_pthread_setname_np(pthread_t thread, const char *name);
-int CPlatformExecutors_pthread_getname_np(pthread_t thread, char *name, size_t len);
+int CPlatformExecutors_pthread_setname_np(pthread_t thread, const char *name)
+    _CPE_ASM_LABEL(CPlatformExecutors_pthread_setname_np);
+int CPlatformExecutors_pthread_getname_np(pthread_t thread, char *name, size_t len)
+    _CPE_ASM_LABEL(CPlatformExecutors_pthread_getname_np);
 
 // `accept4` is a GNU extension that the Glibc module does not export.
-int CPlatformExecutors_accept4(int socket, struct sockaddr *address, socklen_t *address_length, int flags);
+int CPlatformExecutors_accept4(int socket, struct sockaddr *address, socklen_t *address_length, int flags)
+    _CPE_ASM_LABEL(CPlatformExecutors_accept4);
 
 #endif
 
@@ -35,6 +52,7 @@ int CPlatformExecutors_accept4(int socket, struct sockaddr *address, socklen_t *
 
 #if !defined(_WIN32) && !defined(__wasi__)
 #include <stdbool.h>
+#include <stddef.h>
 #include <sys/socket.h>
 #include <sys/uio.h>
 
@@ -80,7 +98,8 @@ static inline struct msghdr *CPlatformExecutors_datagram_message_init(
 // Creates a thread with an explicit stack: wasi-libc's default thread stack
 // is small and there is no guard page on wasm, so an executor thread gets a
 // 4 MiB stack of its own unless `stackSize` is non-zero
-int CPlatformExecutors_wasi_pthread_create(pthread_t *thread, void *(*start)(void *), void *arg, size_t stackSize);
+int CPlatformExecutors_wasi_pthread_create(pthread_t *thread, void *(*start)(void *), void *arg, size_t stackSize)
+    _CPE_ASM_LABEL(CPlatformExecutors_wasi_pthread_create);
 
 // The realtime clock for pthread_cond_timedwait. CLOCK_REALTIME is a
 // pointer macro in wasi-libc, which Swift cannot import; the constant can be.
@@ -88,8 +107,10 @@ static const clockid_t CPlatformExecutors_CLOCK_REALTIME = CLOCK_REALTIME;
 
 // The thread-name calls matching the Linux shims use
 // (no-ops: wasi-libc declares but does not define them).
-int CPlatformExecutors_pthread_setname_np(pthread_t thread, const char *name);
-int CPlatformExecutors_pthread_getname_np(pthread_t thread, char *name, size_t len);
+int CPlatformExecutors_pthread_setname_np(pthread_t thread, const char *name)
+    _CPE_ASM_LABEL(CPlatformExecutors_pthread_setname_np);
+int CPlatformExecutors_pthread_getname_np(pthread_t thread, char *name, size_t len)
+    _CPE_ASM_LABEL(CPlatformExecutors_pthread_getname_np);
 #endif
 
 #if !defined(_WIN32)
@@ -98,10 +119,12 @@ int CPlatformExecutors_pthread_getname_np(pthread_t thread, char *name, size_t l
 // Clamps a requested thread stack size to at least 128 KiB (or
 // PTHREAD_STACK_MIN if larger) and rounds it up to a multiple of the page
 // size, as pthread_attr_setstacksize requires on some platforms (e.g. Darwin)
-size_t CPlatformExecutors_pthread_normalized_stack_size(size_t requested);
+size_t CPlatformExecutors_pthread_normalized_stack_size(size_t requested)
+    _CPE_ASM_LABEL(CPlatformExecutors_pthread_normalized_stack_size);
 
 // The stack size of the calling thread, or 0 if it cannot be determined
-size_t CPlatformExecutors_pthread_current_stack_size(void);
+size_t CPlatformExecutors_pthread_current_stack_size(void)
+    _CPE_ASM_LABEL(CPlatformExecutors_pthread_current_stack_size);
 #endif
 
 #ifdef __APPLE__
@@ -110,7 +133,8 @@ size_t CPlatformExecutors_pthread_current_stack_size(void);
 static void* const CPlatformExecutors_RTLD_NEXT = RTLD_NEXT;
 
 // Only essential functions that cannot be implemented in Swift
-void CPlatformExecutors_dispatchMain(void) __attribute__((noreturn));
+void CPlatformExecutors_dispatchMain(void) __attribute__((noreturn))
+    _CPE_ASM_LABEL(CPlatformExecutors_dispatchMain);
 
 #endif
 
